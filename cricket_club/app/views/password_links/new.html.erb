@@ -1,0 +1,10 @@
+<div class="panel">
+  <h1>Email me a link</h1>
+  <%= form_with url: password_links_path do |f| %>
+    <div class="field">
+      <%= f.label :email %>
+      <%= f.email_field :email, required: true %>
+    </div>
+    <%= f.submit "Send link" %>
+  <% end %>
+</div>

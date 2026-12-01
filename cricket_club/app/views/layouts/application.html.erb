@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= club[:name] %></title>
+    <%= csrf_meta_tags %>
+    <link rel="stylesheet" href="/site.css">
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <%= link_to club[:name], root_path, class: "brand" %>
+        <div class="auth">
+          <% if current_user %>
+            <%= link_to current_user.first_name, account_path %>
+            <% if current_user.admin? %><%= link_to "Admin", admin_root_path %><% end %>
+            <%= button_to "Sign out", signout_path, method: :delete, class: "link" %>
+          <% else %>
+            <%= link_to "Sign in", signin_path %>
+            <%= link_to "Sign up", signup_path, class: "button" %>
+          <% end %>
+        </div>
+      </div>
+      <nav class="wrap">
+        <%= link_to "Home", root_path %>
+        <%= link_to "Fixtures", fixtures_path %>
+        <%= link_to "Results", results_path %>
+        <%= link_to "Teams", teams_path %>
+        <%= link_to "News", news_index_path %>
+        <%= link_to "About", about_path %>
+      </nav>
+    </header>
+    <main class="wrap">
+      <% flash.each do |type, message| %>
+        <p class="flash <%= type %>"><%= message %></p>
+      <% end %>
+      <%= yield %>
+    </main>
+    <footer>
+      <div class="wrap">
+        <strong><%= club[:name] %></strong><br>
+        <%= club[:ground] %> &middot; <%= mail_to club[:contact_email] %>
+      </div>
+    </footer>
+  </body>
+</html>

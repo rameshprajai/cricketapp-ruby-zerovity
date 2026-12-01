@@ -1,0 +1,12 @@
+<%= render "shared/errors", record: @record %>
+<%= form_with model: [:admin, @record] do |f| %>
+  <div class="field">
+    <%= f.label :name, "Name" %>
+    <%= f.text_field :name %>
+  </div>
+  <div class="field">
+    <%= f.label :description, "Description" %>
+    <%= f.text_area :description %>
+  </div>
+  <%= f.submit "Save" %>
+<% end %>

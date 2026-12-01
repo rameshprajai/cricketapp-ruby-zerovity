@@ -1,0 +1,16 @@
+<%= render "shared/errors", record: @record %>
+<%= form_with model: [:admin, @record] do |f| %>
+  <div class="field">
+    <%= f.label :title, "Title" %>
+    <%= f.text_field :title %>
+  </div>
+  <div class="field">
+    <%= f.label :body, "Body" %>
+    <%= f.text_area :body %>
+  </div>
+  <div class="field">
+    <%= f.label :published_at, "Published at" %>
+    <%= f.datetime_local_field :published_at %>
+  </div>
+  <%= f.submit "Save" %>
+<% end %>

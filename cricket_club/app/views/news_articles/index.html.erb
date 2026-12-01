@@ -1,0 +1,7 @@
+<h1>News</h1>
+<% @articles.each do |article| %>
+  <article class="card">
+    <h2><%= link_to article.title, news_path(article) %></h2>
+    <p class="muted"><%= article.published_at.strftime("%d %B %Y") %></p>
+  </article>
+<% end %>

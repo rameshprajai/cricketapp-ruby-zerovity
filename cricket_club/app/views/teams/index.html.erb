@@ -1,0 +1,9 @@
+<h1>Teams</h1>
+<div class="cards">
+  <% @teams.each do |team| %>
+    <article class="card">
+      <h3><%= link_to team.name, team_path(team) %></h3>
+      <p><%= team.description %></p>
+    </article>
+  <% end %>
+</div>

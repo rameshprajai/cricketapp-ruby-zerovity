@@ -1,0 +1,25 @@
+<% if fixtures.empty? %>
+  <p class="muted">Nothing to show yet.</p>
+<% else %>
+  <div class="scroll">
+    <table>
+      <tr><th>Date</th><th>Team</th><th>Opponent</th><th>Venue</th><th>Result</th></tr>
+      <% fixtures.each do |fx| %>
+        <tr>
+          <td><%= fx.starts_at.strftime("%d %b %Y, %H:%M") %></td>
+          <td><%= link_to fx.team.name, team_path(fx.team) %></td>
+          <td><%= fx.opponent %> (<%= fx.home? ? "H" : "A" %>)</td>
+          <td><%= fx.venue %></td>
+          <td>
+            <% if fx.result %>
+              <strong><%= fx.result.humanize %></strong>
+              <%= [fx.our_score, fx.their_score].compact_blank.join(" v ") %>
+            <% else %>
+              Scheduled
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </table>
+  </div>
+<% end %>

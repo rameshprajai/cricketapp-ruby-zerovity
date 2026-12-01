@@ -1,0 +1,17 @@
+<h1>Membership requests</h1>
+<% @requests.each do |r| %>
+  <div class="card">
+    <h3><%= r.applicant_name %>: <%= r.involvement %></h3>
+    <p>Account: <%= r.user.full_name %>, <%= r.user.email %></p>
+    <p><%= r.address_line %>, <%= r.town %>, <%= r.postcode %></p>
+    <p><%= r.reason %></p>
+    <% if r.pending? %>
+      <div class="row">
+        <%= button_to "Approve", admin_membership_request_path(r, decision: "approved"), method: :patch %>
+        <%= button_to "Reject", admin_membership_request_path(r, decision: "rejected"), method: :patch, class: "link" %>
+      </div>
+    <% else %>
+      <strong><%= r.status.humanize %></strong>
+    <% end %>
+  </div>
+<% end %>

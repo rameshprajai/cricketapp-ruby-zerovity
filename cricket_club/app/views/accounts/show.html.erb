@@ -1,0 +1,20 @@
+<h1><%= current_user.full_name %></h1>
+<p><%= current_user.email %> &middot; <%= link_to "Edit details", edit_account_path %></p>
+
+<h2>Junior accounts</h2>
+<% @juniors.each do |junior| %>
+  <div class="card row">
+    <span><%= junior.full_name %></span>
+    <%= button_to "Remove", junior_path(junior), method: :delete, class: "link" %>
+  </div>
+<% end %>
+<p><%= link_to "Add a junior", new_junior_path, class: "button" %></p>
+
+<h2>Membership requests</h2>
+<% @requests.each do |r| %>
+  <div class="card row">
+    <span><%= r.applicant_name %>: <%= r.involvement %></span>
+    <strong><%= r.status.humanize %></strong>
+  </div>
+<% end %>
+<p><%= link_to "Join the club", new_membership_request_path, class: "button" %></p>

@@ -1,0 +1,9 @@
+/cricket_club/.bundle
+/cricket_club/log/*
+/cricket_club/tmp/*
+/cricket_club/storage/*
+/cricket_club/db/*.sqlite3*
+/cricket_club/config/*.key
+/cricket_club/.env
+/cricket_club/.vscode  
+

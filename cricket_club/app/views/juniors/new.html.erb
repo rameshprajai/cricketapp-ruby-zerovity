@@ -1,0 +1,11 @@
+<div class="panel">
+  <h1>Add a junior</h1>
+  <%= render "shared/errors", record: @junior %>
+  <%= form_with model: @junior do |f| %>
+    <div class="field"><%= f.label :first_name %><%= f.text_field :first_name, required: true %></div>
+    <div class="field"><%= f.label :last_name %><%= f.text_field :last_name, required: true %></div>
+    <div class="field"><%= f.label :date_of_birth %><%= f.date_field :date_of_birth, required: true %></div>
+    <label><%= f.check_box :consent %> I am this child's parent or carer and consent to the club storing these details</label>
+    <%= f.submit "Save" %>
+  <% end %>
+</div>

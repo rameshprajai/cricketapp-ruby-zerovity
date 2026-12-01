@@ -1,0 +1,36 @@
+<%= render "shared/errors", record: @record %>
+<%= form_with model: [:admin, @record] do |f| %>
+  <div class="field">
+    <%= f.label :team_id, "Team" %>
+    <%= f.collection_select :team_id, Team.order(:name), :id, :name, prompt: "Choose a team" %>
+  </div>
+  <div class="field">
+    <%= f.label :opponent, "Opponent" %>
+    <%= f.text_field :opponent %>
+  </div>
+  <div class="field">
+    <%= f.label :venue, "Venue" %>
+    <%= f.text_field :venue %>
+  </div>
+  <div class="field">
+    <%= f.label :starts_at, "Starts at" %>
+    <%= f.datetime_local_field :starts_at %>
+  </div>
+  <div class="field">
+    <%= f.label :home, "Home" %>
+    <%= f.check_box :home %>
+  </div>
+  <div class="field">
+    <%= f.label :result, "Result" %>
+    <%= f.select :result, Fixture.results.keys.map { |k| [k.humanize, k] }, include_blank: "Not played" %>
+  </div>
+  <div class="field">
+    <%= f.label :our_score, "Our score" %>
+    <%= f.text_field :our_score %>
+  </div>
+  <div class="field">
+    <%= f.label :their_score, "Their score" %>
+    <%= f.text_field :their_score %>
+  </div>
+  <%= f.submit "Save" %>
+<% end %>

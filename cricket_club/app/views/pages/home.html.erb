@@ -1,0 +1,18 @@
+<section class="hero">
+  <h1><%= club[:name] %></h1>
+  <p><%= club[:tagline] %></p>
+  <%= link_to "Join the club", current_user ? new_membership_request_path : signup_path, class: "button" %>
+</section>
+<h2>Latest news</h2>
+<div class="cards">
+  <% @articles.each do |article| %>
+    <article class="card">
+      <h3><%= link_to article.title, news_path(article) %></h3>
+      <p><%= truncate(article.body, length: 140) %></p>
+    </article>
+  <% end %>
+</div>
+<h2>Upcoming fixtures</h2>
+<%= render "shared/fixtures", fixtures: @upcoming %>
+<h2>Recent results</h2>
+<%= render "shared/fixtures", fixtures: @results %>

@@ -1,0 +1,12 @@
+<div class="panel">
+  <h1>Edit details</h1>
+  <%= render "shared/errors", record: @user %>
+  <%= form_with model: @user, url: account_path, method: :patch do |f| %>
+    <div class="field"><%= f.label :first_name %><%= f.text_field :first_name %></div>
+    <div class="field"><%= f.label :last_name %><%= f.text_field :last_name %></div>
+    <div class="field"><%= f.label :phone %><%= f.telephone_field :phone %></div>
+    <label><%= f.check_box :email_updates %> Email me club news</label>
+    <label><%= f.check_box :sms_updates %> Text me match updates</label>
+    <%= f.submit "Save" %>
+  <% end %>
+</div>

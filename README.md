@@ -1,1 +1,0 @@
-# cricketapp-ruby-zerovity

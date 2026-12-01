@@ -1,0 +1,8 @@
+# Change these to your own club's details.
+shared:
+  name: "Your Cricket Club"
+  tagline: "Fixtures, results, news and membership"
+  about: "Tell visitors about your club, its history and how to get involved."
+  ground: "Your Ground, Your Town"
+  contact_email: "secretary@example.com"
+  mail_from: "no-reply@example.com"

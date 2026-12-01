@@ -1,0 +1,11 @@
+<h1>Manage news articles</h1>
+<p><%= link_to "Add news article", new_admin_news_article_path, class: "button" %></p>
+<table>
+  <% @records.each do |record| %>
+    <tr>
+      <td><%= record.title %></td>
+      <td><%= link_to "Edit", edit_admin_news_article_path(record) %></td>
+      <td><%= button_to "Delete", admin_news_article_path(record), method: :delete, class: "link" %></td>
+    </tr>
+  <% end %>
+</table>

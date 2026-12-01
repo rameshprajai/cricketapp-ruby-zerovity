@@ -1,0 +1,11 @@
+<h1>Manage fixtures</h1>
+<p><%= link_to "Add fixture", new_admin_fixture_path, class: "button" %></p>
+<table>
+  <% @records.each do |record| %>
+    <tr>
+      <td><%= record.opponent %></td>
+      <td><%= link_to "Edit", edit_admin_fixture_path(record) %></td>
+      <td><%= button_to "Delete", admin_fixture_path(record), method: :delete, class: "link" %></td>
+    </tr>
+  <% end %>
+</table>

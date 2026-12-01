@@ -1,0 +1,19 @@
+<div class="panel">
+  <h1>Join the club</h1>
+  <%= render "shared/errors", record: @membership_request %>
+  <%= form_with model: @membership_request do |f| %>
+    <div class="field">
+      <%= f.label :junior_id, "Who is joining?" %>
+      <%= f.collection_select :junior_id, current_user.juniors, :id, :full_name, include_blank: "Myself" %>
+    </div>
+    <div class="field">
+      <%= f.label :involvement, "Main involvement" %>
+      <%= f.select :involvement, MembershipRequest::INVOLVEMENTS, prompt: "Choose one" %>
+    </div>
+    <div class="field"><%= f.label :address_line, "Address" %><%= f.text_field :address_line, required: true %></div>
+    <div class="field"><%= f.label :town %><%= f.text_field :town, required: true %></div>
+    <div class="field"><%= f.label :postcode %><%= f.text_field :postcode, required: true %></div>
+    <div class="field"><%= f.label :reason, "Reason for joining" %><%= f.text_area :reason, required: true, rows: 4 %></div>
+    <%= f.submit "Send request" %>
+  <% end %>
+</div>

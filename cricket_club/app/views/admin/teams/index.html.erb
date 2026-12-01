@@ -1,0 +1,11 @@
+<h1>Manage teams</h1>
+<p><%= link_to "Add team", new_admin_team_path, class: "button" %></p>
+<table>
+  <% @records.each do |record| %>
+    <tr>
+      <td><%= record.name %></td>
+      <td><%= link_to "Edit", edit_admin_team_path(record) %></td>
+      <td><%= button_to "Delete", admin_team_path(record), method: :delete, class: "link" %></td>
+    </tr>
+  <% end %>
+</table>

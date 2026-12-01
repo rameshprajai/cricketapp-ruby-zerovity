@@ -1,0 +1,3 @@
+<h1><%= @article.title %></h1>
+<p class="muted"><%= @article.published_at.strftime("%d %B %Y") %></p>
+<%= simple_format @article.body %>
